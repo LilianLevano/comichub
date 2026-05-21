@@ -22,7 +22,8 @@ class UserController extends Controller
      */
     public function show($id)
     {
-        $user = User::findOrFail($id);
+
+        $user = User::with(['comics.tags'])->findOrFail($id);
         return view('users.show', compact('user'));
     }
 

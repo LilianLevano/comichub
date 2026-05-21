@@ -1,10 +1,5 @@
 <x-site-layout :title="$user->name">
-
-
     <div class="w-[90%] max-w-2xl mx-auto mt-10 flex flex-col gap-6">
-
-        {{-- Back --}}
-
 
         {{-- Card --}}
         <div class="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
@@ -16,10 +11,7 @@
             <div class="px-8 pb-8">
                 <div class="-mt-10 mb-4 flex items-end justify-between">
                     <div class="w-20 h-20 rounded-2xl border-4 border-white shadow-md bg-gray-100 overflow-hidden flex items-center justify-center text-gray-500 font-bold text-2xl">
-
                         <x-user.show-avatar-user :user="$user" h="20" w="20"/>
-
-
                     </div>
                 </div>
 
@@ -46,8 +38,32 @@
                     </div>
                 @endif
             </div>
-
         </div>
+
+        {{-- Comics --}}
+        @if($user->comics->isNotEmpty())
+            <div class="w-full">
+                <h3 class="text-sm font-semibold text-gray-500 mb-3">Comics by {{ $user->name }}</h3>
+                <div class="flex flex-col gap-3">
+                    @foreach($user->comics as $comic)
+                        <a href="{{ route('comics.show', $comic) }}" class="bg-white rounded-xl border border-black/10 shadow-sm p-4 flex items-center gap-4 hover:shadow-md transition">
+
+                            <x-comics.comic-image path="{{$comic->image_path}}" title="{{$comic->title}}" w="64" h="96"/>
+
+                            <div class="flex flex-col gap-2">
+                                <p class="font-semibold text-gray-800 text-sm">{{ $comic->title }}</p>
+                                <div class="flex flex-wrap gap-1">
+                                    @foreach($comic->tags as $tag)
+                                        <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-md">{{ $tag->name }}</span>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
         <x-buttons.back-button/>
     </div>
 </x-site-layout>
