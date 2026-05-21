@@ -28,6 +28,7 @@ class ComicController extends Controller
     }
 
     public function create(){
+
         $categories = Category::all();
         $tags = Tag::all();
         return view('comics.create', compact('categories', 'tags'));

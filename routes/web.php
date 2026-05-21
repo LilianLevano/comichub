@@ -17,15 +17,6 @@ use App\Http\Controllers\Admin;
 
 
 
-// Public zone
-Route::get('/',[WelcomeController::class, 'index']) -> name('welcome');
-Route::resource('categories', CategoryController::class)->except(['edit', 'create', 'update']);
-Route::resource('comics', ComicController::class)->except(['edit', 'create' , 'update']);
-Route::resource('users', UserController::class)->except(['edit', 'create', 'update']);
-Route::resource('faqs', FaqController::class)->except(['edit','update']);
-Route::resource('tags', TagController::class)->except(['edit', 'create', 'update']);
-Route::resource('contact', ContactController::class)->except(['edit', 'update']);
-
 // User zone
 
 
@@ -36,12 +27,23 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::post('/comics/{comic}/comments', [CommentController::class, 'store']);
     Route::get('/comics/create', [ComicController::class, 'create'])->name('comics.create');
+    Route::post('/comics/{comic}/comments', [CommentController::class, 'store']);
     Route::post('/comics', [ComicController::class, 'store'])->name('comics.store');
     Route::post('/comics/{comic}/like', [ComicLikeController::class, 'store'])->name('comics.like');
     Route::delete('/comics/{comic}/like', [ComicLikeController::class, 'destroy'])->name('comics.unlike');
 });
+
+// Public zone
+Route::get('/',[WelcomeController::class, 'index']) -> name('welcome');
+Route::resource('categories', CategoryController::class)->except(['edit', 'create', 'update']);
+Route::resource('comics', ComicController::class)->except(['edit', 'create' , 'update']);
+Route::resource('users', UserController::class)->except(['edit', 'create', 'update']);
+Route::resource('faqs', FaqController::class)->except(['edit','update']);
+Route::resource('tags', TagController::class)->except(['edit', 'create', 'update']);
+Route::resource('contact', ContactController::class)->except(['edit', 'update']);
+
+
 
 
 
