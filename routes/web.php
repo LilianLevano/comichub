@@ -22,7 +22,7 @@ use App\Http\Controllers\Admin;
 
 
 Route::middleware('auth')->group(function () {
-
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -52,7 +52,7 @@ Route::resource('contact', ContactController::class)->except(['edit', 'update'])
 
 Route::prefix('admin')->middleware( IsAdmin::class)->name('admin.')->group( function() {
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
     Route::resource('categories', Admin\CategoryController::class)->except(['show']);
     Route::resource('comics', Admin\ComicController::class)->except(['show']);
     Route::resource('users', Admin\UserController::class)->except(['show']);
