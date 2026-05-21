@@ -16,9 +16,10 @@ class FaqController extends Controller
     public function index()
     {
         $faqs = Faq::with(['category', 'user'])
-            ->orderBy('question')
+            ->orderBy('question')   // we sorteren eerst op basis van de vraag (dus alfabetisch)
             ->get()
-            ->groupBy('category.name');
+            ->groupBy('category.name');     // dan groeperen we per categorie
+        // => resultaat: per categorie zijn de vragen op alfabetische orde gesorteerd
 
         return view('faqs.index', compact('faqs'));
     }
@@ -58,7 +59,7 @@ class FaqController extends Controller
         ]);
 
 
-        Mail::to(config('mail.admin_address'))->send(new FaqAsked($faq));
+        Mail::to(config('mail.admin_address'))->send(new FaqAsked($faq));           // mail to ingestelde email geplaatst in de .env, en maakt gebruik van FaqAsked om de structuur van de mail te bepalen
 
         return redirect()->route('faqs.index')->with('success','Question asked successfully!');
     }
