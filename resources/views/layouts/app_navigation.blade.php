@@ -5,7 +5,7 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
+                    <a @if(auth()->user()->is_admin) href="{{ route('dashboard') }}" @else href="/" @endif >
                         <x-breeze.application-logo class="block h-9 w-auto fill-current text-gray-800" />
                     </a>
                 </div>
@@ -17,12 +17,14 @@
                         {{ __('Homepage') }}
                     </x-breeze.nav-link>
 
-                    <x-breeze.nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-breeze.nav-link>
+
 
                     @if(auth()->user()->is_admin)
 
+
+                        <x-breeze.nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                            {{ __('Dashboard') }}
+                        </x-breeze.nav-link>
 
                         <x-breeze.nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.index')">
                             {{ __('Categories') }}
@@ -103,11 +105,14 @@
                 {{ __('Homepage') }}
             </x-breeze.responsive-nav-link>
 
-            <x-breeze.responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-breeze.responsive-nav-link>
+
 
             @if(auth()->user()->is_admin)
+
+                <x-breeze.responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    {{ __('Dashboard') }}
+                </x-breeze.responsive-nav-link>
+
             <x-breeze.responsive-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.index')">
                 {{ __('Categories') }}
             </x-breeze.responsive-nav-link>
