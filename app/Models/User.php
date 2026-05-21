@@ -51,19 +51,19 @@ class User extends Authenticatable
     }
 
     public function comics(){
-        return $this->hasMany(Comic::class, 'user_id', 'id');
+        return $this->hasMany(Comic::class, 'user_id', 'id');   // 1:M
     }
 
     public function comments(){
-        return $this->hasMany(Comment::class, 'user_id', 'id');
+        return $this->hasMany(Comment::class, 'user_id', 'id');     // 1:M
     }
 
     public function faqs(){
-        return $this->hasMany(Faq::class, 'user_id', 'id');
+        return $this->hasMany(Faq::class, 'user_id', 'id');      // 1:M
     }
 
     public function likedComics()
     {
-        return $this->belongsToMany(Comic::class, 'comic_user_likes');
+        return $this->belongsToMany(Comic::class, 'comic_user_likes');  // M:M
     }
 }

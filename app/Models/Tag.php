@@ -13,6 +13,6 @@ class Tag extends Model
     protected $fillable = ['name'];
     public function comics()
     {
-        return $this->belongsToMany(Comic::class, 'comic_tag', 'tag_id', 'comic_id');
+        return $this->belongsToMany(Comic::class, 'comic_tag', 'tag_id', 'comic_id');       // M:M
     }
 }

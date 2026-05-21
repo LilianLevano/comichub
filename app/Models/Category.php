@@ -15,10 +15,10 @@ class Category extends Model
 
 
     public function comics(){
-        return $this->hasMany(Comic::class , 'category_id', 'id');
+        return $this->hasMany(Comic::class , 'category_id', 'id');      // 1:M
     }
 
     public function faqs(){
-        return $this->hasMany(Faq::class, 'category_id', 'id');
+        return $this->hasMany(Faq::class, 'category_id', 'id'); // 1:M
     }
 }
