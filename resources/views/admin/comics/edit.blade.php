@@ -20,6 +20,8 @@
                             label="Title of the comics"
                             placeholder="e.g. Batman - Year One"
                             value="{{old('title', $comic->title)}}"
+                            required
+                            maxlength="50"
                         />
 
                         <x-form-fields.text-input
@@ -27,6 +29,8 @@
                             label="Description of the comics"
                             placeholder="e.g.'Batman - Year one' is a comics that talks about..."
                             value="{{old('description', $comic->description)}}"
+                            required
+                            maxlength="255"
                         />
 
                         <x-form-fields.text-input
@@ -34,6 +38,7 @@
                             label="Who wrote that comics?"
                             placeholder="e.g. Frank Willer"
                             value="{{old('author',$comic->author)}}"
+                            required
                         />
 
 
@@ -42,6 +47,7 @@
                             label="When was that comics released?"
                             placeholder=""
                             value="{{old('release_date', $comic->release_date)}}"
+                            required
                         />
 
 
@@ -50,6 +56,7 @@
                             label="What is the category of that comics?"
                             :options="$categories"
                             :selected="$comic->category_id"
+                            required
                         />
 
 

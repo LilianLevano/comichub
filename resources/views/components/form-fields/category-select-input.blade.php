@@ -11,7 +11,8 @@
     <label for="{{ $name }}" class="text-sm font-medium text-gray-700">
         {{ $label }}
     </label>
-    <select name="{{ $name }}" id="{{ $name }}" class="">
+    <select name="{{ $name }}" id="{{ $name }}" >
+        {{ $attributes->merge(['class' => '']) }}>
         @foreach($options as $option)
             <option value="{{ $option->$optionValue }}" @selected(old($name, $selected) == $option->$optionValue)>
                 {{ $option->$optionLabel }}

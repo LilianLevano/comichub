@@ -8,7 +8,8 @@
 
 <label for="{{$name}}" class="text-sm font-medium text-gray-700">{{$label}}</label>
 <input type="date" id="{{$name}}" name="{{$name}}" value="{{ old($name, $value) }}"
-       class="border border-black/10 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+
+       {{$attributes->merge(['class'=>'border border-black/10 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400'])}}
 
 />
 @error($name)

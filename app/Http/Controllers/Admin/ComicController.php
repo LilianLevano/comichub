@@ -43,7 +43,7 @@ class ComicController extends Controller
             'author'      => ['required', 'string'],
             'release_date'=> ['required', 'date'],
             'category_id' => ['required'],
-            'image'       => ['image', 'max:2048'],
+            'image'       => ['image', 'max:2048', 'nullable'],
             'tags'        => ['nullable', 'array'],
             'tags.*'      => ['exists:tags,id'],
         ]);

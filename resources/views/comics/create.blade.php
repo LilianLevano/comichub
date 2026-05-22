@@ -17,6 +17,8 @@
                             label="Title of the comics"
                             placeholder="e.g. Batman - Year One"
                             value="{{old('title')}}"
+                            required
+                            maxlength="50"
                         />
 
                         <x-form-fields.text-input
@@ -24,6 +26,8 @@
                             label="Description of the comics"
                             placeholder="e.g.'Batman - Year one' is a comics that talks about..."
                             value="{{old('description')}}"
+                            required
+                            maxlength="255"
                         />
 
                         <x-form-fields.text-input
@@ -31,21 +35,23 @@
                             label="Who wrote that comics?"
                             placeholder="e.g. Frank Willer"
                             value="{{old('author')}}"
+                            required
                         />
-
 
                         <x-form-fields.date-input
                             name="release_date"
                             label="When was that comics released?"
                             placeholder=""
                             value="{{old('release_date')}}"
+                            required
                         />
 
                         <x-form-fields.category-select-input
                             name="category_id"
                             label="What is the category of that comics?"
                             :options="$categories"
-                            selected=""
+                            selected="null"
+                            required
                         />
 
                         <x-form-fields.image-input
@@ -53,6 +59,8 @@
                             label="Cover image (Recommended size: 288x445px)"
                             :current-image="null"
                         />
+
+
 
                         <x-form-fields.tags-select-input
                             name="tags"
