@@ -18,6 +18,8 @@
                             rows="4"
                             placeholder="e.g. There is a bug..."
                             class="mt-1 w-full border border-black/10 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
+                            required
+                            maxlength="2000"
                         >{{ old('question') }}</textarea>
                         @error('question')
                         <span class="text-red-500 text-xs">{{ $message }}</span>
