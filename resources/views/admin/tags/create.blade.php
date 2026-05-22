@@ -15,6 +15,8 @@
                     label="Name of the tag (Max. 30 characters)"
                     placeholder="e.g. Comedy"
                     value="{{old('name')}}"
+                    required
+                    maxlength="30"
                 />
 
                 <div class="flex justify-between items-center mt-2">
