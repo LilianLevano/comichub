@@ -17,6 +17,8 @@
                             name="name"
                             label="Name"
                             value="{{old('name', $category->name)}}"
+                            required
+                            maxlength="30"
                         />
 
                     </div>
