@@ -244,24 +244,52 @@ php artisan storage:link
 ![Users](docs/appscreenshots/users-index.png)
 ![Show User](docs/appscreenshots/show-user.png)
 
-### Publieke pagina's
+### User pagina's
 Enige verschillen:
 
-### Comics (index and show)
+#### Comics (index and show)
 Post button om een comic te posten en like button
 ![ComicsUser](docs/appscreenshots/index-user-comics.png)
 
 Comment section om de post te commenteren
 ![ComicsShowUser](docs/appscreenshots/show-comic-user.png)
 
-### FAQ (index)
+#### FAQ (index)
 Ask button om een vraag op te stellen
 ![FAQUser](docs/appscreenshots/faq-user-index.png)
 
-### User setting
+#### User setting
 Sectie om profiel informatie aan te passen.
 ![UserSettings](docs/appscreenshots/user-info.png)
 
+### Admin pagina's
+#### Dashboard
+![Dashboard](docs/appscreenshots/admin/dashboard.png)
+
+#### Categories
+![CategoriesAdmin](docs/appscreenshots/admin/categories/index.png)
+![CategoriesCreate](docs/appscreenshots/admin/categories/create.png)
+![CategoriesEdit](docs/appscreenshots/admin/categories/edit.png)
+
+#### Comics
+![ComicsAdmin](docs/appscreenshots/admin/comics/index.png)
+![ComicsCreate](docs/appscreenshots/admin/comics/create.png)
+![ComicsEdit](docs/appscreenshots/admin/comics/edit.png)
+
+#### Users
+![UsersAdmin](docs/appscreenshots/admin/users/index.png)
+![UsersCreate](docs/appscreenshots/admin/users/create.png)
+![UsersEdit](docs/appscreenshots/admin/users/edit.png)
+
+#### FAQS
+![FAQSAdmin](docs/appscreenshots/admin/FAQS/index.png)
+![FAQSCreate](docs/appscreenshots/admin/FAQS/create.png)
+![FAQSEdit](docs/appscreenshots/admin/FAQS/edit.png)
+
+#### Tags
+![TagsAdmin](docs/appscreenshots/admin/Tags/index.png)
+![TagsCreate](docs/appscreenshots/admin/Tags/create.png)
+![TagsEdit](docs/appscreenshots/admin/Tags/edit.png)
 
 ## Gebruikte bronnen
 
