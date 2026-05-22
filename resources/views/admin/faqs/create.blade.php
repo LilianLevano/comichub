@@ -18,6 +18,8 @@
                             label="Question"
                             placeholder="e.g. Where can I find Batman - Year One?"
                             :value="old('question')"
+                            required
+                            maxlength="255"
                         />
 
                         <x-form-fields.text-area-input
@@ -26,6 +28,8 @@
                             placeholder="Write the answer here..."
                             :value="old('answer')"
                             rows="5"
+
+                            maxlength="255"
                         />
 
                         <x-form-fields.category-select-input
@@ -33,6 +37,7 @@
                             label="What is the category of that comics?"
                             :options="$categories"
                             selected="null"
+                            required
                         />
 
                     </div>

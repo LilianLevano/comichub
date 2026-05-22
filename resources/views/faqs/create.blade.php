@@ -15,6 +15,8 @@
                             label="Question"
                             placeholder="e.g. Where can I find Batman - Year One?"
                             :value="old('question')"
+                            required
+                            maxlength="255"
                         />
 
 
@@ -23,6 +25,7 @@
                         label="What is the category of that comics?"
                         :options="$categories"
                         selected="null"
+                        required
                     />
 
                     <div class="flex justify-between items-center mt-2">

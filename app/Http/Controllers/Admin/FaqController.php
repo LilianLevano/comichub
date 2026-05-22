@@ -34,7 +34,7 @@ class FaqController extends Controller
     {
         $request->validate([
             'question'    => ['required', 'string', 'max:255'],
-            'answer'      => ['nullable', 'string'],
+            'answer'      => ['nullable', 'string', 'max:255'],
             'category_id' => ['required', 'exists:categories,id'],
         ]);
 
@@ -66,7 +66,7 @@ class FaqController extends Controller
     {
        $validate = $request->validate([
             'question'    => ['required', 'string', 'max:255'],
-            'answer'      => ['nullable', 'string'],
+            'answer'      => ['required', 'string', 'max:255'],
             'category_id' => ['required', 'exists:categories,id'],
         ]);
 
