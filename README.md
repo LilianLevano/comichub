@@ -216,9 +216,52 @@ php artisan storage:link
 
 ## Screenshots
 
-*(Screenshots hier toevoegen)*
+### Publieke pagina's
 
----
+#### Homepage
+![Homepage](docs/appscreenshots/homepage.png)
+
+#### Comics (index and show)
+![Comics](docs/appscreenshots/index-comics.png)
+![Show Comic](docs/appscreenshots/show-comic.png)
+
+#### Categories (index and show)
+![Categories](docs/appscreenshots/index-categories.png)
+![Show Category](docs/appscreenshots/show-category.png)
+
+#### Tags (index and show)
+![Tags](docs/appscreenshots/tags-index.png)
+![Show Tag](docs/appscreenshots/show-tag.png)
+
+#### FAQ (index and show)
+![FAQ](docs/appscreenshots/faqs-index.png)
+![Show FAQ](docs/appscreenshots/show-faq.png)
+
+#### Contact
+![Contact](docs/appscreenshots/contact-page.png)
+
+#### Users (index and show)
+![Users](docs/appscreenshots/users-index.png)
+![Show User](docs/appscreenshots/show-user.png)
+
+### Publieke pagina's
+Enige verschillen:
+
+### Comics (index and show)
+Post button om een comic te posten en like button
+![ComicsUser](docs/appscreenshots/index-user-comics.png)
+
+Comment section om de post te commenteren
+![ComicsShowUser](docs/appscreenshots/show-comic-user.png)
+
+### FAQ (index)
+Ask button om een vraag op te stellen
+![FAQUser](docs/appscreenshots/faq-user-index.png)
+
+### User setting
+Sectie om profiel informatie aan te passen.
+![UserSettings](docs/appscreenshots/user-info.png)
+
 
 ## Gebruikte bronnen
 
@@ -226,4 +269,5 @@ php artisan storage:link
 - [Tailwind CSS documentatie](https://tailwindcss.com/docs)
 - [Tom Select](https://tom-select.js.org/)
 - [Alpine.js](https://alpinejs.dev/)
-- AI chatlog : *https://claude.ai/share/5b7a31a4-2b91-4cff-af8b-2e828e96a69e*
+- AI chatlog (bijvoorbeeld) : *https://claude.ai/share/5b7a31a4-2b91-4cff-af8b-2e828e96a69e*
+  - AI werd gebruikt om de stijl te maken van de hele website, fouten op te sporen in de code en heeft geholpen bij het realiseren van moeilijkere systemen zoals het like- en comment-systeem. 
