@@ -18,6 +18,8 @@
                             label="Name"
                             placeholder="e.g. Spawn"
                             value="{{old('name')}}"
+                            required
+                            maxlength="30"
                         />
 
                     </div>
