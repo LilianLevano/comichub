@@ -11,19 +11,19 @@
 
                 <div class="flex flex-col gap-4">
                     <div>
-                        <label for="question" class="text-sm font-medium text-gray-700">What do you want to ask the admin?</label>
-                        <textarea
-                            id="question"
+
+                        <x-form-fields.text-area-input
+
                             name="question"
+                            label="What do you want to say to the admin?"
+                            placeholder="e.g. It would be nice if..."
                             rows="4"
-                            placeholder="e.g. There is a bug..."
-                            class="mt-1 w-full border border-black/10 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
                             required
                             maxlength="2000"
-                        >{{ old('question') }}</textarea>
-                        @error('question')
-                        <span class="text-red-500 text-xs">{{ $message }}</span>
-                        @enderror
+                            value="{{old('question')}}"
+
+                        />
+
                     </div>
 
 
