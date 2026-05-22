@@ -1,10 +1,12 @@
 # ComicHub
 
 ## Projectbeschrijving
+ComicHub is een dynamische webapplicatie gebouwd met Laravel 13. 
 
-ComicHub is een dynamische webapplicatie gebouwd met Laravel 13. Het platform laat gebruikers toe om comics te ontdekken, te delen en te bespreken. Bezoekers kunnen comics bladeren, categorieën en tags verkennen, FAQ's raadplegen en contact opnemen met de beheerder. Ingelogde gebruikers kunnen comics posten, liken en becommentariëren. Admins beheren alle content via een apart adminpaneel.
+Het platform laat gebruikers toe om comics te ontdekken, te delen en te bespreken. 
+Bezoekers kunnen comics bladeren, categorieën en tags verkennen, FAQ's raadplegen en contact opnemen met de beheerder. Ingelogde gebruikers kunnen comics posten, liken en becommentariëren. Admins beheren alle content via een apart adminpaneel.
+
 Het hele website werd gebouwd op een custom starter pack van onze leerkracht Backend Web. 
----
 
 ## Functionaliteiten
 
