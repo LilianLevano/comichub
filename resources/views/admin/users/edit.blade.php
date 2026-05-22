@@ -18,6 +18,8 @@
                         label="Name"
                         placeholder="e.g. John Doe"
                         value="{{old('name', $user->name)}}"
+                        required
+                        maxlength="50"
                     />
 
                     <x-form-fields.text-input
@@ -25,12 +27,15 @@
                         label="Email"
                         placeholder="e.g. hello@example.com"
                         value="{{old('email' , $user->email)}}"
+                        required
                     />
 
                     <x-form-fields.password-input
                         name="password"
                         label="Password"
                         value="{{old('password')}}"
+                        required
+                        minlength="8"
                     />
 
                     <x-form-fields.date-input
@@ -38,6 +43,7 @@
                         label="Birthday"
                         placeholder=""
                         value="{{old('birthday', $user->birthday)}}"
+                        required
                     />
 
                     <x-form-fields.text-area-input
@@ -46,6 +52,8 @@
                         placeholder="I'm a student in..."
                         value="{{ old('bio', $user->bio) }}"
                         rows="4"
+                        required
+                        maxlength="255"
                     />
 
                     <x-form-fields.image-input

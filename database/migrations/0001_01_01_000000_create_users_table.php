@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('name');
             $table->boolean('is_admin')->default(false);
             $table->string('email')->unique();
-            $table->date('birthday');
-            $table->text('bio');
+            $table->date('birthday')->nullable();
+            $table->text('bio')->nullable();
             $table->string('image_path')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
