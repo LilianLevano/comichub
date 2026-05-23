@@ -9,6 +9,7 @@ use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -29,7 +30,7 @@ class DatabaseSeeder extends Seeder
             'bio' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ',
             'image_path' => 'images/default.jpg',
             'birthday' => '1990-01-01',
-            'password' => 'hey',
+            'password' => Hash::make('hey'),
             'is_admin' => true,
         ]);
 
@@ -39,7 +40,7 @@ class DatabaseSeeder extends Seeder
             'bio' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ',
             'image_path' => 'images/default.jpg',
             'birthday' => '1990-01-01',
-            'password' => 'test',
+            'password' => Hash::make('test'),
             'is_admin' => false,
         ]);
 
@@ -49,7 +50,7 @@ class DatabaseSeeder extends Seeder
             'bio' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ',
             'image_path' => 'images/default.jpg',
             'birthday' => '1990-01-01',
-            'password' => 'Password!321',
+            'password' => Hash::make('Password!321'),
             'is_admin' => true,
         ]);
 

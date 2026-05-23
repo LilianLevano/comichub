@@ -37,7 +37,7 @@
                             name="category_id"
                             label="What is the category of that comics?"
                             :options="$categories"
-                            selected="null"
+                            :selected="$faq->category_id"
                             required
                         />
                     </div>

@@ -14,7 +14,7 @@ class FaqController extends Controller
      */
     public function index()
     {
-        $faqs = Faq::paginate(10);
+        $faqs = Faq::with(['category', 'user'])->paginate(10);
         return view('admin.faqs.index', compact('faqs'));
     }
 

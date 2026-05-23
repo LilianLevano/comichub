@@ -34,7 +34,7 @@
                         name="password"
                         label="Password"
                         value="{{old('password')}}"
-                        required
+
                         minlength="8"
                     />
 
