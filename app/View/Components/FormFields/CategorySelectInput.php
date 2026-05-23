@@ -1,12 +1,12 @@
 <?php
 
-namespace App\View\Components\form-fields;
+namespace App\View\Components\FormFields;
 
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
-class ImageInput extends Component
+class CategorySelectInput extends Component
 {
     /**
      * Create a new component instance.
@@ -21,6 +21,6 @@ class ImageInput extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.form-fields.image-input');
+        return view('components.form-fields.category-select-input');
     }
 }
