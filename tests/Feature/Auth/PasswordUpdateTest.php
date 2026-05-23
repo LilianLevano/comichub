@@ -1,6 +1,6 @@
 <?php
 
-use App\View\Components\FormFields\User;
+use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
 test('password can be updated', function () {

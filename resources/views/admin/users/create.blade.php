@@ -55,7 +55,6 @@
                         maxlength="255"
                     />
 
-
                     <x-form-fields.image-input
                         name="image"
                         label="Profile Picture"

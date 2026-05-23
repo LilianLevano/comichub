@@ -1,11 +1,8 @@
 <?php
 
-namespace App\View\Components\FormFields;
+namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use App\Models\Comic;
-use App\Models\Comment;
-use App\Models\Faq;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;

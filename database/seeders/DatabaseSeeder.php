@@ -6,7 +6,7 @@ use App\Models\Category;
 use App\Models\Comic;
 use App\Models\Faq;
 use App\Models\Tag;
-use App\View\Components\FormFields\User;
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;

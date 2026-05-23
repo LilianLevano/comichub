@@ -63,7 +63,6 @@
                         current-image="{{$user->image_path}}"
                     />
 
-
                     <x-form-fields.admin-checkbox
                         name="is_admin"
                         label="Admin"

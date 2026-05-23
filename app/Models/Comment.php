@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\View\Components\FormFields\User;
 use Illuminate\Database\Eloquent\Model;
 
 class Comment extends Model

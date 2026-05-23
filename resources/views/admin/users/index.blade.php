@@ -43,7 +43,7 @@
                     {{-- Méta --}}
                     <div class="hidden md:flex flex-col gap-0.5 text-xs text-gray-400 text-right shrink-0">
                         @if($user->birthday)
-                            <p>{{ \Carbon\Carbon::parse($user->birthday)->format('d M Y') }}</p>
+                            <p>{{ $user->birthday->format('d M Y') }}</p>
                         @endif
                         @if($user->email_verified_at)
                             <p class="text-green-400">✓ Verified</p>
