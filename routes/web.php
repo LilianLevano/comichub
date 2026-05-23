@@ -39,8 +39,9 @@ Route::get('/',[WelcomeController::class, 'index']) -> name('welcome');
 Route::resource('categories', CategoryController::class)->except(['edit', 'create', 'update']);
 Route::resource('comics', ComicController::class)->except(['edit', 'create' , 'update']);
 Route::resource('users', UserController::class)->except(['edit', 'create', 'update']);
-Route::resource('faqs', FaqController::class)->only(['index', 'show']);
 Route::resource('faqs', FaqController::class)->only(['create', 'store', 'destroy'])->middleware('auth');
+Route::resource('faqs', FaqController::class)->only(['index', 'show']);
+
 
 Route::resource('tags', TagController::class)->except(['edit', 'create', 'update']);
 Route::resource('contact', ContactController::class)->except(['edit', 'update']);
