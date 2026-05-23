@@ -13,7 +13,7 @@ class TagController extends Controller
      */
     public function index()
     {
-        $tags = Tag::withCount('comics')->orderBy('comics_count', 'desc')->get();   // tag met meeste comics boven de lijst
+        $tags = Tag::withCount('comics')->orderBy('comics_count', 'desc')->get();                   // tag met meeste comics boven de lijst
         return view('admin.tags.index', compact('tags'));
     }
 
@@ -31,7 +31,7 @@ class TagController extends Controller
     public function store(Request $request)
     {
         $validate = $request->validate([
-            'name' => ['required', 'string', 'max:30', 'unique:tags,name' ] //maak de kolom "name" uniek in de table tags
+            'name' => ['required', 'string', 'max:30', 'unique:tags,name' ]                     //maak de kolom "name" uniek in de table tags
         ]);
 
        Tag::create($validate);
@@ -57,17 +57,18 @@ class TagController extends Controller
         ]);
 
         $tag = Tag::findOrFail($id);
-
         $tag->update($validate);
+
         return redirect()->route('admin.tags.index')->with('success','Tag updated successfully!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
         $tag = Tag::findOrFail($id);
+
         $tag->delete();
         return redirect()->route('admin.tags.index')->with('success','Tag destroyed successfully!');
     }
