@@ -20,6 +20,7 @@ class FaqController extends Controller
             ->get()
             ->groupBy('category.name');     // dan groeperen we per categorie
         // => resultaat: per categorie zijn de vragen op alfabetische orde gesorteerd
+        // geeft een array met bv. ["Marvel" => [1,2,3], "DC" => [6,8,9],...]
 
         return view('faqs.index', compact('faqs'));
     }

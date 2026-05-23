@@ -10,7 +10,7 @@ class WelcomeController extends Controller
 {
     public function index(){
 
-        $comic = Comic::latest()->first();
+        $comic = Comic::with(['tags', 'user', 'category'])->latest()->first();
 
 
         $topCategories = Category::withCount('comics')

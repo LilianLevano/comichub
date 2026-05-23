@@ -10,7 +10,7 @@
 
         <x-flash-message/>
 
-        @foreach ($faqs as $categoryName => $items)
+        @foreach ($faqs as $categoryName => $items)         {{-- neemt de items per categorie die we in de controller heeft bepaald (["Marvel" => [1,2,3], "DC" => [6,8,9],...]) --}}
             <div class="mb-8">
                 <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
                     <a href="{{ route('categories.show', $items->first()->category->id) }}" class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3 hover:text-blue-500 transition">

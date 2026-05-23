@@ -14,7 +14,7 @@ class ComicController extends Controller
      */
     public function index()
     {
-        $comics = Comic::orderBy('created_at', 'desc')->paginate(10);
+        $comics = Comic::with(['tags', 'category', 'user'])->orderBy('created_at', 'desc')->paginate(10);
         return view('comics.index', compact('comics'));
     }
 
