@@ -7,7 +7,7 @@
     </x-slot>
 
     <div class="w-[90%] max-w-4xl mx-auto mt-8">
-        
+
         {{ $faqs->links() }}
 
         <x-flash-message/>
