@@ -1,6 +1,6 @@
 <x-site-layout title="{{$comic->title}}">
     <div class="flex flex-col items-center gap-6 w-[90%] max-w-3xl mx-auto mt-10">
-
+        {{-- Comic informations --}}
         <div class="bg-white rounded-2xl shadow-md border border-black/10 p-6 flex gap-6 w-full">
             <x-comics.comic-image :path="$comic->image_path" :title="$comic->title"/>
             <div class="flex flex-col gap-2 flex-1 min-w-0">
@@ -20,7 +20,7 @@
             </div>
         </div>
 
-        {{-- Commentaires --}}
+        {{-- Comments --}}
         <div class="w-full flex flex-col gap-4">
 
 

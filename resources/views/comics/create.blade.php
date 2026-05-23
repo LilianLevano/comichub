@@ -60,15 +60,11 @@
                             :current-image="null"
                         />
 
-
-
                         <x-form-fields.tags-select-input
                             name="tags"
                             label="Tags"
                             :options="$tags"
                         />
-
-
 
                     </div>
 

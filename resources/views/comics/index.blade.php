@@ -3,7 +3,7 @@
         {{ $comics->links() }}
         <x-flash-message/>
         <x-buttons.create-button-user content="Post a comic!" link="/comics/create"/>
-        @foreach($comics as $comic)
+        @forelse($comics as $comic)
             <div class="bg-white rounded-2xl shadow-md border border-black/10 p-6 flex gap-6 group">
                 <x-comics.comic-image :path="$comic->image_path" :title="$comic->title"/>
                 <div class="flex flex-col gap-2 flex-1">
@@ -23,7 +23,10 @@
                     <x-comics.show-likes-comic :comic="$comic" />
                 </div>
             </div>
-        @endforeach
+
+        @empty
+            <p>No comics yet.</p>
+        @endforelse
 
         {{ $comics->links('pagination::simple-tailwind') }}
     </div>

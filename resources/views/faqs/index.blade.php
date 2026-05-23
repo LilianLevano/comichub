@@ -1,16 +1,13 @@
 <x-site-layout title="FAQS">
     <div class="w-[90%] max-w-4xl mx-auto mt-8">
-
         <div class="flex items-center justify-between mb-6">
             <h1 class="text-2xl font-semibold text-gray-800">FAQs</h1>
-
             <x-buttons.create-button-user content="Ask a question" link="/faqs/create"/>
-
         </div>
 
         <x-flash-message/>
 
-        @foreach ($faqs as $categoryName => $items)         {{-- neemt de items per categorie die we in de controller heeft bepaald (["Marvel" => [1,2,3], "DC" => [6,8,9],...]) --}}
+        @forelse ($faqs as $categoryName => $items)         {{-- neemt de items per categorie die we in de controller heeft bepaald (["Marvel" => [1,2,3], "DC" => [6,8,9],...]) --}}
             <div class="mb-8">
                 <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
                     <a href="{{ route('categories.show', $items->first()->category->id) }}" class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3 hover:text-blue-500 transition">
@@ -18,7 +15,7 @@
                     </a></h2>
 
                 <div class="flex flex-col gap-4">
-                    @foreach ($items as $faq)
+                    @forelse ($items as $faq)
                         <div onclick="window.location='{{ route('faqs.show', $faq->id) }}'"
                              class="cursor-pointer bg-white rounded-2xl shadow-sm border border-black/10 p-5 hover:shadow-md hover:border-black/20 transition">
                             <div class="flex items-start justify-between gap-4">
@@ -39,12 +36,17 @@
                                 </span>
                             </div>
                         </div>
-                    @endforeach
+
+                    @empty
+                        <p>There are no FAQS for this category yet.</p>
+
+                    @endforelse
                 </div>
             </div>
 
+        @empty
+            <p>There are no FAQs yet.</p>
 
-        @endforeach
-
+        @endforelse
     </div>
 </x-site-layout>

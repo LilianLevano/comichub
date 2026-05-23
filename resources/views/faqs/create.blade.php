@@ -5,10 +5,7 @@
 
             <form method="POST" action="{{ route('faqs.store') }}">
                 @csrf
-
                 <div class="flex flex-col gap-4">
-
-
 
                         <x-form-fields.text-area-input
                             name="question"
@@ -18,7 +15,6 @@
                             required
                             maxlength="255"
                         />
-
 
                     <x-form-fields.category-select-input
                         name="category_id"
