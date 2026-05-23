@@ -28,7 +28,6 @@
                             placeholder="Write the answer here..."
                             :value="old('answer')"
                             rows="5"
-
                             maxlength="255"
                         />
 

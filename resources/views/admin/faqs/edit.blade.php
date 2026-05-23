@@ -1,4 +1,4 @@
-<x-app-layout title="Edit a comic - Admin">
+<x-app-layout title="Edit a FAQ - Admin">
 
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">

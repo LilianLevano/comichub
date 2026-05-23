@@ -7,12 +7,16 @@
     </x-slot>
 
     <div class="w-[90%] max-w-4xl mx-auto mt-8">
+        
         {{ $faqs->links() }}
+
         <x-flash-message/>
+
         <h1 class="text-2xl font-semibold text-gray-800 mb-6">FAQs</h1>
         <x-buttons.make-button content="faqs"/>
         <div class="flex flex-col gap-4 mt-4">
             @foreach ($faqs as $faq)
+                {{-- div onclick ipv van a href zodat ik een link binnen de div kan zetten op een makkelijk manier --}}
                 <div onclick="window.location='{{ route('faqs.show', $faq->id) }}'"
                      class="cursor-pointer bg-white rounded-2xl shadow-sm border border-black/10 p-5 hover:shadow-md hover:border-black/20 transition">
                     <div class="flex items-start justify-between gap-4">
@@ -29,7 +33,7 @@
                         <span>Posted by
                             <a href="{{ route('users.show', $faq->user->id) }}"
                                class="font-medium text-gray-600 hover:text-blue-500 transition"
-                               onclick="event.stopPropagation()">
+                               onclick="event.stopPropagation()"> {{--stopPropagation om ervoor te zorgen dat de click niet werkt op de parent--}}
                                 {{ $faq->user->name }}
                             </a>
                         </span>
@@ -38,9 +42,7 @@
                         <x-buttons.edit-button content="faqs" link="{{$faq->id}}"/>
                         <x-buttons.delete-button link="faqs/{{$faq->id}}" content="{{$faq->question}}"/>
                     </div>
-
                 </div>
-
             @endforeach
         </div>
 
