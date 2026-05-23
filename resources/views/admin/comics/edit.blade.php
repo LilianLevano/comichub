@@ -62,7 +62,7 @@
                         <x-form-fields.image-input
                             name="image"
                             label="Cover image (Recommended size: 288x445px)"
-                            :current-image="$comic->image_path"
+                            :currentImage="$comic->image_path"
                         />
 
                         <x-form-fields.tags-select-input

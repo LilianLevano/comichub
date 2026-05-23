@@ -11,7 +11,7 @@
     </label>
 
     @if($currentImage != null)
-        <p class="text-sm text-gray-500">Current profle picture: <br>(Leave the file input empty if you don't want to change it)</p>
+        <p class="text-sm text-gray-500">Current picture: <br>(Leave the file input empty if you don't want to change it)</p>
         <img src="{{ Storage::url($currentImage) }}" alt="Current cover"
              class="w-32 h-44 object-cover rounded-lg border border-black/10" />
     @endif
