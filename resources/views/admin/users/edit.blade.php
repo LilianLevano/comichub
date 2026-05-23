@@ -32,7 +32,7 @@
 
                     <x-form-fields.password-input
                         name="password"
-                        label="Password"
+                        label="Password (Leave it empty to not change it)"
                         value="{{old('password')}}"
                         minlength="8"
                     />
