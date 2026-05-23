@@ -3,8 +3,7 @@
 namespace App\Http\Controllers;
 
 
-use App\Models\User;
-use Illuminate\Http\Request;
+use App\View\Components\FormFields\User;
 
 class UserController extends Controller
 {
