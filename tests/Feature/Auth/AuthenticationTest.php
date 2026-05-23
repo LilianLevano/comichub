@@ -1,6 +1,6 @@
 <?php
 
-use App\View\Components\FormFields\User;
+use App\Models\User;
 
 test('login screen can be rendered', function () {
     $response = $this->get('/login');

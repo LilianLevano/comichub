@@ -10,7 +10,7 @@ class DashboardController extends Controller
     public function index()
     {
         return view('userzone.dashboard', [
-            'usersCount'      => \App\View\Components\FormFields\User::count(),
+            'usersCount'      => \App\Models\User::count(),
             'comicsCount'     => \App\Models\Comic::count(),
             'categoriesCount' => \App\Models\Category::count(),
             'faqsCount'       => \App\Models\Faq::count(),
