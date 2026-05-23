@@ -16,20 +16,18 @@ class ContactController extends Controller
         return view('contact.index');
     }
 
-
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-
-    $validated = $request->validate([
-        'question' =>['required','string', 'max:2000'],
-    ]);
+        $validated = $request->validate([
+            'question' =>['required','string', 'max:2000'],
+        ]);
 
         Mail::to(config('mail.admin_address'))->send(new ContactAsked($validated['question']));
 
-    return back()->with('success','Thanks for contacting us!');
+        return back()->with('success','Thanks for contacting us!');
     }
 
 

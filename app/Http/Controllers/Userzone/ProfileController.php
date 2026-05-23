@@ -27,23 +27,21 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $user = $request->user();       // neem de user die geconnecteerd is op die sessie
+        $user = $request->user();                                                                             // neem de user die de request heeft gestuurd
+        $user->fill($request->safe()->except('image_path'));                                              // geeft alle gevalideerde informatie die in rules() in ProfileUpdateRequest zijn gedefinieerd behalve image_path
 
-        $user->fill($request->safe()->except('image_path'));    // geeft alle gevalideerde informatie die in rules() in ProfileUpdateRequest zijn gedefinieerd behalve image_path
-
-        if ($user->isDirty('email')) {                         // als de mail gewijzigd werd dan verliest hij de verificatie
+        if ($user->isDirty('email')) {                                                                   // als de mail gewijzigd werd dan verliest hij de verificatie
             $user->email_verified_at = null;
         }
 
-        if ($request->hasFile('image_path')) {                      // controleert of een image werd gestuurd
-            if ($user->image_path) {
-                Storage::disk('public')->delete($user->image_path);     // als de user een oude profiel foto vervangt wordt de oude verwijderd
-            }
+        if ($request->hasFile('image_path')) {                                                              // controleert of een image werd gestuurd
+                if ($user->image_path) {
+                    Storage::disk('public')->delete($user->image_path);                                          // als de user een oude profiel foto vervangt wordt de oude verwijderd
+                }
             $user->image_path = $request->file('image_path')->store('avatars', 'public');       // slaat nieuwe foto en onthoud de path voor die user
         }
 
-        $user->save();                          // slaat alles op in database
-
+        $user->save();                                                                                              // slaat alles op in database
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
 

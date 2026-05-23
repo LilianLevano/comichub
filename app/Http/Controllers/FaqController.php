@@ -19,6 +19,7 @@ class FaqController extends Controller
             ->orderBy('question')   // we sorteren eerst op basis van de vraag (dus alfabetisch)
             ->get()
             ->groupBy('category.name');     // dan groeperen we per categorie
+
         // => resultaat: per categorie zijn de vragen op alfabetische orde gesorteerd
         // geeft een array met bv. ["Marvel" => [1,2,3], "DC" => [6,8,9],...]
 
@@ -28,7 +29,7 @@ class FaqController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
         $faq = Faq::findOrFail($id);
         return view('faqs.show', compact('faq'));
@@ -64,8 +65,4 @@ class FaqController extends Controller
 
         return redirect()->route('faqs.index')->with('success','Question asked successfully!');
     }
-
-
-
-
 }

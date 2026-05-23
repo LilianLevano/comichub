@@ -103,7 +103,7 @@ class UserController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
-        
+
         $user->delete();
         return redirect()->route('admin.users.index')->with('success','User destroyed successfully!');
     }

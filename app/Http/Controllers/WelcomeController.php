@@ -12,7 +12,6 @@ class WelcomeController extends Controller
 
         $comic = Comic::with(['tags', 'user', 'category'])->latest()->first();
 
-
         $topCategories = Category::withCount('comics')
             ->orderBy('comics_count', 'desc')
             ->take(5)

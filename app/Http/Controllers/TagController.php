@@ -20,7 +20,7 @@ class TagController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
         $tag = Tag::findOrFail($id);
         return view('tags.show', compact('tag'));

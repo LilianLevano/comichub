@@ -28,7 +28,6 @@ class ComicController extends Controller
     }
 
     public function create(){
-
         $categories = Category::all();
         $tags = Tag::all();
         return view('comics.create', compact('categories', 'tags'));
@@ -52,7 +51,6 @@ class ComicController extends Controller
         $validated['user_id'] = auth()->id();
 
 
-
         if($request->hasFile('image')){
             $path = $request->file('image')->store('covers', 'public');
             $validated['image_path'] = $path;
@@ -63,13 +61,8 @@ class ComicController extends Controller
         $tags = $validated['tags']  ?? [];
         unset($validated['tags']);
 
-
-
         $comic = Comic::create($validated);
         $comic->tags()->sync($tags);
         return redirect()->route('comics.index')->with('success','Comic created successfully!');
-
     }
-
-
 }
