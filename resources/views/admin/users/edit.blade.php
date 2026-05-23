@@ -41,7 +41,7 @@
                         name="birthday"
                         label="Birthday"
                         placeholder=""
-                        value="{{old('birthday', $user->birthday)}}"
+                        value="{{ old('birthday', $user->birthday?->format('Y-m-d')) }}"
                         required
                     />
 
