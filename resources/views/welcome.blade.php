@@ -1,6 +1,6 @@
 <x-site-layout>
     <div class="flex flex-col max-w-[1500px] mx-auto gap-10">
-
+        <x-flash-message/>
         {{-- Hero --}}
         <div class="flex flex-col items-center text-center gap-4 py-12 px-6">
             <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Welcome to <span class="text-blue-400">ComicHub</span></h1>

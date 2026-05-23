@@ -17,4 +17,14 @@
             </button>
         </form>
     @endif
+
+@else
+
+    <a href="/register">
+        <button type="submit" class=" w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-red-300 bg-red-50 text-red-700 text-sm cursor-pointer hover:bg-red-100 transition-colors">
+            Register / Login to like!
+        </button>
+    </a>
+
+
 @endauth

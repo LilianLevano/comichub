@@ -23,7 +23,6 @@
         {{-- Comments --}}
         <div class="w-full flex flex-col gap-4">
 
-
             <x-comics.show-likes-comic :comic="$comic" />
 
             @auth
@@ -40,7 +39,7 @@
                 </form>
             @endauth
 
-            @foreach($comic->comments()->with('user')->latest()->get() as $comment)
+            @forelse($comic->comments()->with('user')->latest()->get() as $comment)
                 <div class="bg-white border border-gray-100 rounded-xl p-4 flex gap-3">
                     <div class="w-8 h-8 rounded-full bg-gray-100 overflow-hidden flex items-center justify-center text-sm font-semibold text-gray-500 shrink-0">
                         @if($comment->user->image_path)
@@ -55,7 +54,11 @@
                         <p class="text-xs text-gray-300 mt-1">{{ $comment->created_at->diffForHumans() }}</p>
                     </div>
                 </div>
-            @endforeach
+
+                @empty
+                <p>There are no comments under this post yet.</p>
+
+            @endforelse
 
         </div>
 
