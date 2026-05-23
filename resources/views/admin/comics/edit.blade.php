@@ -41,7 +41,6 @@
                             required
                         />
 
-
                         <x-form-fields.date-input
                             name="release_date"
                             label="When was that comics released?"
@@ -58,8 +57,6 @@
                             :selected="$comic->category_id"
                             required
                         />
-
-
 
                         <x-form-fields.image-input
                             name="image"
@@ -80,6 +77,7 @@
                         <x-buttons.cancel-button/>
                         <x-buttons.save-create-button content="Update"/>
                     </div>
+
                 </div>
             </form>
         </div>

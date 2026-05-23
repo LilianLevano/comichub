@@ -12,14 +12,15 @@
                 @csrf
                 <div class="flex flex-col gap-4">
                     <div class="flex flex-col gap-1.5">
-                    <x-form-fields.text-input
-                        name="title"
-                        label="Title of the comics"
-                        placeholder="e.g. Batman - Year One"
-                        value="{{old('title')}}"
-                        required
-                        maxlength="50"
-                    />
+
+                        <x-form-fields.text-input
+                            name="title"
+                            label="Title of the comics"
+                            placeholder="e.g. Batman - Year One"
+                            value="{{old('title')}}"
+                            required
+                            maxlength="50"
+                        />
 
                         <x-form-fields.text-input
                             name="description"
@@ -60,15 +61,11 @@
                             :current-image="null"
                         />
 
-
-
                         <x-form-fields.tags-select-input
                             name="tags"
                             label="Tags"
                             :options="$tags"
                         />
-
-
 
                     </div>
 
@@ -76,6 +73,7 @@
                         <x-buttons.cancel-button/>
                         <x-buttons.save-create-button content="Create"/>
                     </div>
+
                 </div>
             </form>
         </div>
