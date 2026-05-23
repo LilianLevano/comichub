@@ -10,7 +10,7 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::orderBy('created_at', 'desc')->paginate(10);        // order by date, meest recente helemaal boven de lijst
+        $categories = Category::with(['comics'])->orderBy('created_at', 'desc')->paginate(10);        // order by date, meest recente helemaal boven de lijst
         return view('admin.categories.index', compact('categories'));
     }
 
