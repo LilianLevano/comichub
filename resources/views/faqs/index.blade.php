@@ -33,8 +33,7 @@
                             <div class="flex items-center gap-3 mt-4 text-xs text-gray-400">
                                 <span>Posted by
                                     <a href="{{ route('users.show', $faq->user->id) }}"
-                                       class="font-medium text-gray-600 hover:text-blue-500 transition"
-                                       onclick="event.stopPropagation()">
+                                       class="font-medium text-gray-600 hover:text-blue-500 transition">
                                         {{ $faq->user->name }}
                                     </a>
                                 </span>

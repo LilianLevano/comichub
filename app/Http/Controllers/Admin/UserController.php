@@ -78,25 +78,22 @@ class UserController extends Controller
             'is_admin' => ['nullable', 'boolean'],
         ]);
 
-
-
         if ($request->hasFile('image')) {
             if($user->image_path){
-                Storage::disk('public')->delete($user->image_path);         // als de user al een avatar had, wordt die verwijderd
+                Storage::disk('public')->delete($user->image_path);                                                 // als de user al een avatar had, wordt die verwijderd
             }
-            $validated['image_path'] = $request->file('image')->store('avatars', 'public'); // nieuwe avatar wordt gesaved in de DB, en de path hiervan gelinkt aan de user in de DB
+            $validated['image_path'] = $request->file('image')->store('avatars', 'public');             // nieuwe avatar wordt gesaved in de DB, en de path hiervan gelinkt aan de user in de DB
         }
 
         if ($validated['password']) {
-            $validated['password'] = bcrypt($validated['password']);    // als een nieuwe passwoord werd gestuurd vervangen we die we de nieuwe geencodeerde passwoord
+            $validated['password'] = bcrypt($validated['password']);                                                        // als een nieuwe passwoord werd gestuurd vervangen we die we de nieuwe geencodeerde passwoord
         } else {
-            unset($validated['password']); // als de field leeg is zetten we de attribuut passwoord uit de request om de oude passwoord niet te veranderen
+            unset($validated['password']);                                                                                  // als de field leeg is zetten we de attribuut passwoord uit de request om de oude passwoord niet te veranderen
         }
 
-        $validated['is_admin'] = $request->boolean('is_admin');         // zelfde principe als store
+        $validated['is_admin'] = $request->boolean('is_admin');                                                     // zelfde principe als store
 
         $user->update($validated);
-
         return redirect()->route('admin.users.index')->with('success','User updated successfully!');
     }
 
@@ -106,6 +103,7 @@ class UserController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
+        
         $user->delete();
         return redirect()->route('admin.users.index')->with('success','User destroyed successfully!');
     }

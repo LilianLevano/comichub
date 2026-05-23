@@ -52,7 +52,7 @@ class FaqController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
         $faq = Faq::findOrFail($id);
         $categories = Category::all();
@@ -62,7 +62,7 @@ class FaqController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
        $validate = $request->validate([
             'question'    => ['required', 'string', 'max:255'],
@@ -79,7 +79,7 @@ class FaqController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
         $faq = Faq::findOrFail($id);
         $faq->delete();
