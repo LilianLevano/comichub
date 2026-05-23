@@ -36,6 +36,7 @@
                             placeholder="e.g. Frank Willer"
                             value="{{old('author')}}"
                             required
+                            maxlength="50"
                         />
 
                         <x-form-fields.date-input

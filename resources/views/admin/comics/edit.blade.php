@@ -39,6 +39,7 @@
                             placeholder="e.g. Frank Willer"
                             value="{{old('author',$comic->author)}}"
                             required
+                            maxlength="50"
                         />
 
                         <x-form-fields.date-input

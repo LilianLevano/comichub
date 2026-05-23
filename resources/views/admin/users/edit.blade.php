@@ -59,7 +59,7 @@
                         name="image"
                         label="Profile Picture"
                         accept="image/*"
-                        current-image="{{$user->image_path}}"
+                        :currentImage="$user->image_path"
                     />
 
                     <x-form-fields.admin-checkbox
