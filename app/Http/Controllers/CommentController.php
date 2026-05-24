@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Comic;
 
+use App\Models\Comment;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
@@ -15,6 +16,12 @@ class CommentController extends Controller
             'body'    => $request->body,
         ]);
 
+        return back();
+    }
+
+    public function destroy(Comic $comic, Comment $comment)
+    {
+        $comment->delete();
         return back();
     }
 }

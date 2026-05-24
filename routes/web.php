@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/comics/create', [ComicController::class, 'create'])->name('comics.create');
     Route::post('/comics/{comic}/comments', [CommentController::class, 'store']);
+    Route::delete('/comics/{comic}/comments/{comment}', [CommentController::class, 'destroy']);
     Route::post('/comics', [ComicController::class, 'store'])->name('comics.store');
     Route::post('/comics/{comic}/like', [ComicLikeController::class, 'store'])->name('comics.like');
     Route::delete('/comics/{comic}/like', [ComicLikeController::class, 'destroy'])->name('comics.unlike');

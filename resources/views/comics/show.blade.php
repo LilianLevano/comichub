@@ -40,7 +40,7 @@
             @endauth
 
             @forelse($comic->comments()->with('user')->latest()->get() as $comment)
-                <div class="bg-white border border-gray-100 rounded-xl p-4 flex gap-3">
+                <div class="bg-white border border-gray-100 rounded-xl p-4 flex gap-3 relative">
                     <div class="w-8 h-8 rounded-full bg-gray-100 overflow-hidden flex items-center justify-center text-sm font-semibold text-gray-500 shrink-0">
                         @if($comment->user->image_path)
                             <img src="{{ asset('storage/' . $comment->user->image_path) }}" alt="{{ $comment->user->name }}" class="w-full h-full object-cover">
@@ -53,6 +53,25 @@
                         <p class="text-sm text-gray-500 mt-0.5">{{ $comment->body }}</p>
                         <p class="text-xs text-gray-300 mt-1">{{ $comment->created_at->diffForHumans() }}</p>
                     </div>
+
+                    @auth
+                        @if(auth()->user()->id === $comment->user->id)
+
+                            <form method="POST" action="/comics/{{$comic->id}}/comments/{{$comment->id}}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        onclick="return confirm('Delete that comment?')"
+                                        class="absolute right-2 bottom-2  inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-red-400 hover:text-red-600 border border-black/10 hover:border-red-300 rounded-lg transition-all duration-150">
+                                    ✕ Delete
+                                </button>
+                            </form>
+
+                        @endif
+                    @endauth
+
+
+
                 </div>
 
                 @empty
