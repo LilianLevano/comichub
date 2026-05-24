@@ -21,7 +21,12 @@ class CommentController extends Controller
 
     public function destroy(Comic $comic, Comment $comment)
     {
-        $comment->delete();
+        if(auth()->user()->id == $comment->user->id){
+            $comment->delete();
+        }else{
+            return redirect('/')->with('error', 'You cannot delete the comment of someone else.');
+        }
+
         return back();
     }
 }
