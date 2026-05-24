@@ -10,7 +10,7 @@
 
 <div class="flex gap-4 text-sm text-gray-400">
 
-    <span>✍️ {{ $author }}</span>
+    <span class="truncate max-w-[40%]">✍️ {{ $author }}</span>
 
     <span>
         📁

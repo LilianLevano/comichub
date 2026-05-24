@@ -49,7 +49,7 @@
                         @endif
                     </div>
                     <div>
-                        <p class="text-sm font-medium text-gray-900 hover:text-blue-400 underline"><a href="{{ route('comics.show', $comment->user->id) }}">{{ $comment->user->name }}</a> </p>
+                        <p class="text-sm font-medium text-gray-900 hover:text-blue-400 underline"><a href="{{ route('users.show', $comment->user->id) }}">{{ $comment->user->name }}</a> </p>
                         <p class="text-sm text-gray-500 mt-0.5">{{ $comment->body }}</p>
                         <p class="text-xs text-gray-300 mt-1">{{ $comment->created_at->diffForHumans() }}</p>
                     </div>
