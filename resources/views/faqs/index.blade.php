@@ -19,7 +19,7 @@
                         <div onclick="window.location='{{ route('faqs.show', $faq->id) }}'"
                              class="cursor-pointer bg-white rounded-2xl shadow-sm border border-black/10 p-5 hover:shadow-md hover:border-black/20 transition">
                             <div class="flex items-start justify-between gap-4">
-                                <h3 class="text-base font-semibold text-gray-800">{{ $faq->question }}</h3>
+                                <h3 class="text-base font-semibold text-gray-800 break-words max-w-[80%]">{{ $faq->question }}</h3>
                                 <span class="text-xs text-gray-400 whitespace-nowrap mt-1">{{ $faq->created_at->diffForHumans() }}</span>
                             </div>
 
