@@ -17,15 +17,15 @@
         </div>
 
         {{-- Latest + Categories --}}
-        <div class="flex justify-center gap-10 px-6">
+        <div class="flex justify-center gap-10 ">
 
             <div class="flex flex-col items-center">
                 <h1 class="text-2xl font-bold tracking-tight text-gray-800 border-b-4 border-blue-400 pb-2">Latest Publication</h1>
 
-                <div class="flex flex-col gap-8 w-[90%] max-w-xl mx-auto mt-8">
+                <div class="flex flex-col gap-8 w-[100%] max-w-xl mx-auto mt-8">
                     <div class="bg-white rounded-2xl shadow-md border border-black/10 p-6 flex flex-col items-center gap-6 group">
                         <x-comics.comic-image path="{{ $comic->image_path }}" title="{{ $comic->title }}"/>
-                        <div class="flex flex-col gap-2 flex-1 max-w-4xl px-4">
+                        <div class="flex flex-col gap-2 flex-1 max-w-5xl px-4">
                             <h2 class="text-xl font-bold group-hover:cursor-pointer group-hover:text-blue-400 transition-all duration-300">
                                 <a href="/comics/{{ $comic->id }}">{{ $comic->title }}</a>
                             </h2>
