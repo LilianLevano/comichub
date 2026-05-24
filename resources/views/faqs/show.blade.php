@@ -11,7 +11,7 @@
             <p class="text-sm text-gray-600 mt-4">{{ $faq->answer ?? 'No answer yet.' }}</p>
 
             <div class="flex items-center gap-3 mt-6 text-xs text-gray-400">
-                <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-md">{{ $faq->category->name }}</span>
+                <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-md"><a href="{{ route('categories.show', $faq->category->id) }}" class="hover:text-blue-400 underline">{{ $faq->category->name }}</a> </span>
                 <span>Asked by
                     <a href="{{ route('users.show', $faq->user->id) }}" class="font-medium text-gray-600 hover:text-blue-500 transition">
                         {{ $faq->user->name }}
