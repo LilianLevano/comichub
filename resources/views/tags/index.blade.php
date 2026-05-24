@@ -6,7 +6,7 @@
             @forelse ($tags as $tag)
                 <a href="{{ route('tags.show', $tag->id) }}"
                    class="bg-white rounded-2xl shadow-sm border border-black/10 p-5 flex flex-col gap-1 hover:shadow-md hover:border-black/20 transition">
-                    <span class="text-base font-semibold text-gray-800">{{ $tag->name }}</span>
+                    <span class="text-base font-semibold text-gray-800 truncate">{{ $tag->name }}</span>
                     <span class="text-sm text-gray-400">{{ $tag->comics_count }} {{ Str::plural('comic', $tag->comics_count) }}</span>
                 </a>
             @empty

@@ -6,7 +6,7 @@
             @forelse ($categories as $category)
                 <a href="/categories/{{ $category->id }}"
                    class="bg-white rounded-2xl shadow-sm border border-black/10 p-5 flex flex-col gap-1 hover:shadow-md hover:border-black/20 transition">
-                    <span class="text-base font-semibold text-gray-800">{{ $category->name }}</span>
+                    <span class="text-base font-semibold text-gray-800 truncate">{{ $category->name }}</span>
                     <span class="text-sm text-gray-400">{{ $category->comics_count }} {{ Str::plural('comic', $category->comics_count) }}</span>
                 </a>
             @empty
