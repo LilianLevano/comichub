@@ -9,19 +9,52 @@ services:
       APP_ENV: production
       APP_DEBUG: "false"
       APP_KEY: ${APP_KEY}
+      # Must be the public Cloudflare URL (https://...): other hosts are rejected
       APP_URL: ${APP_URL}
       DB_CONNECTION: sqlite
       DB_DATABASE: /data/database.sqlite
       SESSION_DRIVER: file
+      SESSION_ENCRYPT: "true"
+      SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-true}
+      SESSION_SAME_SITE: lax
       CACHE_STORE: file
       QUEUE_CONNECTION: sync
       LOG_CHANNEL: stderr
-      MAIL_MAILER: log
+      LOG_LEVEL: ${LOG_LEVEL:-warning}
+      # Mail (contact form, FAQ questions, password resets): fill these in .env with your SMTP provider
+      MAIL_MAILER: ${MAIL_MAILER:-log}
+      MAIL_SCHEME: ${MAIL_SCHEME:-}
+      MAIL_HOST: ${MAIL_HOST:-127.0.0.1}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-hello@example.com}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-ComicHub}
+      MAIL_ADMIN_ADDRESS: ${MAIL_ADMIN_ADDRESS:-}
     volumes:
       - db_data:/data
       - uploads:/var/www/html/storage/app/public
+    # Only reachable from the server itself; the public traffic arrives through Cloudflare
     ports:
-      - "8001:80"
+      - "127.0.0.1:${APP_PORT:-8001}:80"
+    security_opt:
+      - no-new-privileges:true
+
+  # Cloudflare Tunnel: outbound-only connection to Cloudflare, no port to open on the server.
+  # Enable with COMPOSE_PROFILES=cloudflare and CLOUDFLARE_TUNNEL_TOKEN in .env,
+  # and point the tunnel's public hostname to http://comichub:80
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: [cloudflare]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      comichub:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   db_data:

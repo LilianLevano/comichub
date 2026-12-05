@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -22,7 +23,7 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-       User::factory(10)->create();
+        User::factory(10)->create(['password' => $this->demoPassword('password')]);
 
         User::create([
             'name' => 'Lilian Levano',
@@ -30,7 +31,7 @@ class DatabaseSeeder extends Seeder
             'bio' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ',
             'image_path' => 'images/default.jpg',
             'birthday' => '1990-01-01',
-            'password' => Hash::make('hey'),
+            'password' => $this->demoPassword('hey'),
             'is_admin' => true,
         ]);
 
@@ -40,7 +41,7 @@ class DatabaseSeeder extends Seeder
             'bio' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ',
             'image_path' => 'images/default.jpg',
             'birthday' => '1990-01-01',
-            'password' => Hash::make('test'),
+            'password' => $this->demoPassword('test'),
             'is_admin' => false,
         ]);
 
@@ -50,7 +51,7 @@ class DatabaseSeeder extends Seeder
             'bio' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. ',
             'image_path' => 'images/default.jpg',
             'birthday' => '1990-01-01',
-            'password' => Hash::make('Password!321'),
+            'password' => $this->demoPassword('Password!321'),
             'is_admin' => true,
         ]);
 
@@ -97,12 +98,21 @@ class DatabaseSeeder extends Seeder
                 ['name' => 'Historical'],
                 ['name' => 'Crime'],
                 ['name' => 'Western'],
-            ) ->count(15) -> create();
+            )->count(15)->create();
 
         Comic::factory(20)->create()->each(function ($comic) {
             $comic->tags()->attach(Tag::inRandomOrder()->take(rand(1, 4))->pluck('id'));
         });
 
         Faq::factory(20)->create();
+    }
+
+    /**
+     * The demo passwords are public in the repository, so in production every
+     * demo account gets a random password instead. Create a real admin with tinker.
+     */
+    private function demoPassword(string $password): string
+    {
+        return Hash::make(app()->isProduction() ? Str::password(32) : $password);
     }
 }

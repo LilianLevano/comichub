@@ -33,6 +33,7 @@
                 <h1 class="text-2xl font-bold tracking-tight text-gray-800 border-b-4 border-blue-400 pb-2">Latest Publication</h1>
 
                 <div class="flex flex-col gap-8 w-[100%] max-w-xl mx-auto mt-8">
+                    @if($comic)
                     <div class="bg-white rounded-2xl shadow-md border border-black/10 p-6 flex flex-col items-center gap-6 group">
                         <x-comics.comic-image path="{{ $comic->image_path }}" title="{{ $comic->title }}"/>
                         <div class="flex flex-col gap-2 flex-1 max-w-5xl px-4">
@@ -53,6 +54,11 @@
                             <x-comics.show-likes-comic :comic="$comic" />
                         </div>
                     </div>
+                    @else
+                    <div class="bg-white rounded-2xl shadow-md border border-black/10 p-6 text-center text-gray-500">
+                        No comics have been published yet.
+                    </div>
+                    @endif
                 </div>
             </div>
 
