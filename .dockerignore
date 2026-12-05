@@ -1,0 +1,13 @@
+vendor
+node_modules
+.env
+.idea
+.agents
+.ai
+electron
+docs
+database/database.sqlite
+storage/logs/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/cache/*

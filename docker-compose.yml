@@ -1,0 +1,28 @@
+name: comichub
+
+services:
+  comichub:
+    build: .
+    restart: unless-stopped
+    environment:
+      APP_NAME: ComicHub
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY}
+      APP_URL: ${APP_URL}
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /data/database.sqlite
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      LOG_CHANNEL: stderr
+      MAIL_MAILER: log
+    volumes:
+      - db_data:/data
+      - uploads:/var/www/html/storage/app/public
+    ports:
+      - "8001:80"
+
+volumes:
+  db_data:
+  uploads:
