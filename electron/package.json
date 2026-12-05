@@ -1,0 +1,14 @@
+{
+    "name": "comichub-desktop",
+    "productName": "ComicHub",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron ."
+    },
+    "devDependencies": {
+        "electron": "^45.2.3"
+    }
+}
