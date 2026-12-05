@@ -16,6 +16,16 @@
             @endguest
         </div>
 
+        <button @click="$dispatch('open-panel-favorites')">
+            ❤️ Favoris
+        </button>
+
+        <x-slide-over id="favorites" title="Mes favoris">
+
+                <div>hey test</div>
+
+        </x-slide-over>
+
         {{-- Latest + Categories --}}
         <div class="flex justify-center gap-10 ">
 

@@ -18,7 +18,7 @@
         {{-- Desktop + mobile top bar --}}
         <div class="flex justify-between items-center">
 
-            <span class="font-semibold text-lg"><img src="/logo.png" class="w-20" alt=""></span>
+            <span class="font-semibold text-lg"><img src="{{ asset('storage/logo.png') }}" class="w-20" alt=""></span>
 
             {{-- Desktop menu --}}
             <ul class="hidden lg:flex gap-6 text-base items-center">
