@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ComicSaved;
 use App\Models\Category;
 use App\Models\Comic;
 use App\Models\Tag;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class ComicController extends Controller
@@ -17,6 +19,7 @@ class ComicController extends Controller
     public function index()
     {
         $comics = Comic::with(['user', 'tags', 'category'])->orderBy('created_at', 'desc')->paginate(10);
+
         return view('admin.comics.index', compact('comics'));
     }
 
@@ -27,6 +30,7 @@ class ComicController extends Controller
     {
         $categories = Category::all();
         $tags = Tag::all();
+
         return view('admin.comics.create', compact('categories', 'tags'));
     }
 
@@ -37,34 +41,36 @@ class ComicController extends Controller
     {
 
         $validated = $request->validate([
-            'title'       => ['required', 'string', 'max:50'],
+            'title' => ['required', 'string', 'max:50'],
             'description' => ['required', 'string', 'max:255'],
-            'author'      => ['required', 'string'],
-            'release_date'=> ['required', 'date'],
+            'author' => ['required', 'string'],
+            'release_date' => ['required', 'date'],
             'category_id' => ['required'],
-            'image'       => ['image', 'max:2048', 'nullable'],
-            'tags'        => ['nullable', 'array'],
-            'tags.*'      => ['exists:tags,id'],
+            'image' => ['image', 'max:2048', 'nullable'],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => ['exists:tags,id'],
         ]);
 
         $validated['user_id'] = auth()->id();                                                   // neemt de ID van de user die geconnecteerd is op deze sessie om die te linken aan een comic
 
-        if($request->hasFile('image')){
+        if ($request->hasFile('image')) {
             $path = $request->file('image')->store('covers', 'public');         // neem de afbeelding uit de request, steek die in DB, genereert een unieke path naar die afbeelding
             $validated['image_path'] = $path;                                                   // initialiseer de image_path van de comic in de DB
-        }else{
+        } else {
             $validated['image_path'] = null;
         }
 
-        $tags = $validated['tags']  ?? [];                                                      // neemt de geselected tags uit de request of stuurt een lege array als er geen is
+        $tags = $validated['tags'] ?? [];                                                      // neemt de geselected tags uit de request of stuurt een lege array als er geen is
         unset($validated['tags']);                                                              // zet die uit de request omdat Comic geen tags kolom heeft (Laraval zou dit alleen kunnen doen, maar voor zekerheid)
 
         $comic = Comic::create($validated);
         $comic->tags()->sync($tags);                                                            // sync de tags met de comics (maakt een nieuwe rij in de DB met comic_id + tag_id
-        return redirect()->route('admin.comics.index')->with('success','Comic created successfully!');
+
+        rescue(fn () => Mail::to(config('mail.admin_address'))->send(new ComicSaved($comic)));
+
+        return redirect()->route('admin.comics.index')->with('success', 'Comic created successfully!');
 
     }
-
 
     /**
      * Show the form for editing the specified resource.
@@ -74,6 +80,7 @@ class ComicController extends Controller
         $comic = Comic::findOrFail($id);
         $categories = Category::all();
         $tags = Tag::all();
+
         return view('admin.comics.edit', compact('comic', 'categories', 'tags'));
     }
 
@@ -83,14 +90,14 @@ class ComicController extends Controller
     public function update(Request $request, $id)
     {
         $validated = $request->validate([
-            'title'        => ['required', 'string', 'max:50'],
-            'description'  => ['required', 'string', 'max:255'],
-            'author'       => ['required', 'string'],
+            'title' => ['required', 'string', 'max:50'],
+            'description' => ['required', 'string', 'max:255'],
+            'author' => ['required', 'string'],
             'release_date' => ['required', 'date'],
-            'category_id'  => ['required'],
-            'image'        => ['nullable', 'image', 'max:2048'],
-            'tags'        => ['nullable', 'array'],
-            'tags.*'      => ['exists:tags,id'],
+            'category_id' => ['required'],
+            'image' => ['nullable', 'image', 'max:2048'],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => ['exists:tags,id'],
         ]);
 
         $validated['user_id'] = auth()->id();
@@ -104,12 +111,15 @@ class ComicController extends Controller
             $validated['image_path'] = $request->file('image')->store('covers', 'public');                  // zelfde principe als store
         }
 
-        $tags = $validated['tags']  ?? [];
+        $tags = $validated['tags'] ?? [];
         unset($validated['tags']);                                                                                           // zelfde principe als store
 
         $comic->update($validated);
         $comic->tags()->sync($tags);                                                                                                 // zelfde principe als store
-        return redirect()->route('admin.comics.index')->with('success','Comic updated successfully!');
+
+        rescue(fn () => Mail::to(config('mail.admin_address'))->send(new ComicSaved($comic, wasUpdated: true)));
+
+        return redirect()->route('admin.comics.index')->with('success', 'Comic updated successfully!');
     }
 
     /**
@@ -127,6 +137,7 @@ class ComicController extends Controller
         $comic->comments()->delete();       // verwijder de link tussen de comic en zijn comments in de DB
 
         $comic->delete();                   // verwijder de comic
-        return redirect()->route('admin.comics.index')->with('success','Comic destroyed successfully!');
+
+        return redirect()->route('admin.comics.index')->with('success', 'Comic destroyed successfully!');
     }
 }
