@@ -145,11 +145,19 @@ Route::prefix('admin')->middleware(IsAdmin::class)->name('admin.')->group(functi
 - **Username** : admin
 - **Email** : admin@ehb.be
 - **Password** : Password!321
-- 
+
 #### Default gebruiker account
 - **Username** : test
 - **Email** : test@test.com
 - **Password** : test
+
+#### Read-only test admin
+- **Email** : testadmin@test.com
+- **Password** : Password1234
+- Kan het adminpaneel bekijken, maar geen gegevens wijzigen
+
+Deze wachtwoorden gelden enkel lokaal. In productie (ook in Docker) krijgen alle demo-accounts een willekeurig wachtwoord,
+zie [Met Docker](#met-docker).
 
 ---
 
@@ -166,12 +174,18 @@ Route::prefix('admin')->middleware(IsAdmin::class)->name('admin.')->group(functi
 
 ## Installatiehandleiding
 
-### Vereisten
+De applicatie kan op twee manieren draaien:
+- **Lokaal** met PHP, Composer en NPM (om te ontwikkelen)
+- **Met Docker**, ook gebruikt voor de productieserver achter een Cloudflare Tunnel
+
+### Lokaal (zonder Docker)
+
+#### Vereisten
 - PHP 8.4
 - Composer
 - Node.js & NPM
 
-### Stappen
+#### Stappen
 Dit zijn commandos om in eender welk terminal uit te voeren. Het kan vanuit de IDE zelf zijn, maar ook de gewone PowerShell
 applicatie in windows. 
 1. **Repository klonen**
@@ -210,9 +224,123 @@ php artisan storage:link
 ```
 
 
-### Inloggen als admin
+#### Inloggen als admin
 - **Email** : admin@ehb.be
 - **Wachtwoord** : Password!321
+
+### Met Docker
+
+De repository bevat een `Dockerfile` en een `docker-compose.yml` die een productie-image bouwen:
+PHP 8.4 met Apache, OPcache en een SQLite database. De frontend (Tailwind, Alpine.js, Tom Select) wordt via een CDN geladen,
+dus Node.js en `npm run build` zijn niet nodig in de container.
+
+#### Vereisten
+- Docker met Docker Compose v2
+
+#### Configuratie (`.env`)
+Docker Compose leest de `.env` naast `docker-compose.yml`, maar enkel de variabelen die in `docker-compose.yml` staan
+(de `.env` zelf wordt niet in de image gekopieerd). Database, sessies, cache en logs zijn al vastgelegd in `docker-compose.yml`
+(`APP_ENV=production`, `APP_DEBUG=false`, SQLite, versleutelde sessies, logs naar stderr).
+
+| Variabele | Verplicht | Uitleg |
+|---|---|---|
+| `APP_KEY` | ja | Applicatiesleutel (`base64:...`) |
+| `APP_URL` | ja | Exacte URL van de site. Andere hostnamen worden geweigerd, en met `https://` worden alle links in HTTPS gegenereerd |
+| `APP_PORT` | nee | Poort op de server, standaard `8001`. Enkel bereikbaar via `127.0.0.1` |
+| `SESSION_SECURE_COOKIE` | nee | Standaard `true`. Op `false` zetten om lokaal via `http://` te testen |
+| `LOG_LEVEL` | nee | Standaard `warning` |
+| `MAIL_*` | nee | SMTP-gegevens (contactformulier, FAQ-vragen, wachtwoord resetten). Standaard `MAIL_MAILER=log` |
+| `MAIL_ADMIN_ADDRESS` | nee | Adres dat de admin-mails ontvangt, valt terug op `MAIL_FROM_ADDRESS` |
+| `COMPOSE_PROFILES` | nee | `cloudflare` om de Cloudflare Tunnel mee te starten |
+| `CLOUDFLARE_TUNNEL_TOKEN` | met tunnel | Token van de Cloudflare Tunnel |
+
+Een `APP_KEY` genereren (zonder lokale PHP):
+```bash
+docker compose run --rm comichub php artisan key:generate --show
+```
+
+#### Lokaal testen met Docker
+1. **`.env` invullen**
+```env
+APP_KEY=base64:...
+APP_URL=http://localhost:8001
+SESSION_SECURE_COOKIE=false
+```
+
+2. **Image bouwen en starten**
+```bash
+docker compose up -d --build
+```
+
+3. **Database aanmaken** (de container draait in productie, dus `--force` is nodig)
+```bash
+docker compose exec comichub php artisan migrate --force
+docker compose exec comichub php artisan db:seed --force
+```
+
+4. De site staat op http://localhost:8001
+
+> In productie (`APP_ENV=production`, dus ook in Docker) krijgen alle demo-accounts van de seeder een willekeurig wachtwoord,
+> omdat de demo-wachtwoorden publiek in deze repository staan. Maak zelf een admin aan (zie hieronder).
+
+#### Admin aanmaken
+```bash
+docker compose exec comichub php artisan tinker
+```
+```php
+App\Models\User::create(['name' => 'admin', 'email' => 'jij@voorbeeld.be', 'password' => 'een-sterk-wachtwoord', 'is_admin' => true]);
+
+// Optioneel: de read-only test admin een gekend wachtwoord geven (hij kan het adminpaneel bekijken maar niets wijzigen)
+App\Models\User::firstWhere('email', 'testadmin@test.com')->update(['password' => 'een-ander-wachtwoord']);
+```
+
+#### Productie achter een Cloudflare Tunnel
+De container luistert enkel op `127.0.0.1`: het publieke verkeer komt binnen via de `cloudflared` container,
+die een uitgaande verbinding met Cloudflare opent. Er moet dus geen poort opengezet worden op de server.
+
+1. **Tunnel aanmaken** in het Cloudflare Zero Trust dashboard (*Networks → Tunnels*), type `cloudflared`, en het token kopiëren.
+   Voeg een *public hostname* toe (bv. `comichub.jouwdomein.be`) met als service `http://comichub:80`.
+
+2. **`.env` op de server**
+```env
+APP_KEY=base64:...
+APP_URL=https://comichub.jouwdomein.be
+COMPOSE_PROFILES=cloudflare
+CLOUDFLARE_TUNNEL_TOKEN=...
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.jouwprovider.be
+MAIL_PORT=587
+MAIL_USERNAME=...
+MAIL_PASSWORD=...
+MAIL_FROM_ADDRESS=noreply@jouwdomein.be
+MAIL_ADMIN_ADDRESS=admin@jouwdomein.be
+```
+
+3. **Starten, database aanmaken en een admin aanmaken** zoals hierboven. `cloudflared` start pas wanneer de app gezond is
+   (healthcheck op `/up`).
+
+#### Wat zit er in de image
+- **PHP** : productie-instellingen, `expose_php` uit, uploads tot 4 MB, OPcache zonder timestamp-controle
+  (codewijzigingen vereisen dus een nieuwe build)
+- **Apache** : versie verborgen, PHP-bestanden in `/storage` worden nooit uitgevoerd, dotfiles worden niet geserveerd,
+  gzip, statische bestanden een week gecachet en covers/avatars een jaar (unieke bestandsnaam per upload)
+- **Bij elke start** : `php artisan optimize` (config-, route-, view- en event-cache) op basis van de omgevingsvariabelen
+- **Proxies** : enkel Cloudflare en private netwerken (Docker) zijn vertrouwd voor de `X-Forwarded-*` headers
+  (`config/trustedproxy.php`)
+- **Containers** draaien met `no-new-privileges`
+
+#### Data en beheer
+- **Volumes** : `db_data` (SQLite database `/data/database.sqlite`) en `uploads` (`storage/app/public`: covers en avatars).
+  Ze blijven bewaard bij een rebuild of `docker compose down`; `docker compose down -v` verwijdert ze.
+- **Logs** : `docker compose logs -f comichub`
+- **`.env` gewijzigd** : `docker compose up -d` (de container wordt herstart en de cache opnieuw opgebouwd)
+- **Updaten** :
+```bash
+git pull
+docker compose up -d --build
+docker compose exec comichub php artisan migrate --force
+```
 
 ---
 
