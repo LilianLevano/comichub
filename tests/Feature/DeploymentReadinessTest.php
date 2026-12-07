@@ -75,6 +75,16 @@ test('the seeder keeps the demo passwords locally', function () {
     expect(Hash::check('hey', User::firstWhere('email', 'lilian@levano.com')->password))->toBeTrue();
 });
 
+test('the seeder creates a read-only test admin', function () {
+    $this->seed();
+
+    $testAdmin = User::firstWhere('email', 'testadmin@test.com');
+
+    expect($testAdmin->is_admin)->toBeTruthy()
+        ->and($testAdmin->is_read_only)->toBeTrue()
+        ->and(Hash::check('Password1234', $testAdmin->password))->toBeTrue();
+});
+
 test('the seeder never gives demo accounts a known password in production', function () {
     app()['env'] = 'production';
 
@@ -85,5 +95,6 @@ test('the seeder never gives demo accounts a known password in production', func
     expect(Hash::check('hey', User::firstWhere('email', 'lilian@levano.com')->password))->toBeFalse()
         ->and(Hash::check('test', User::firstWhere('email', 'test@test.com')->password))->toBeFalse()
         ->and(Hash::check('Password!321', User::firstWhere('email', 'admin@ehb.be')->password))->toBeFalse()
+        ->and(Hash::check('Password1234', User::firstWhere('email', 'testadmin@test.com')->password))->toBeFalse()
         ->and($usersWithFactoryPassword)->toBeEmpty();
 });

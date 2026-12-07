@@ -55,6 +55,17 @@ class DatabaseSeeder extends Seeder
             'is_admin' => true,
         ]);
 
+        User::create([
+            'name' => 'Test Admin',
+            'email' => 'testadmin@test.com',
+            'bio' => 'Read-only admin account: it can browse the admin pages but cannot change any data.',
+            'image_path' => 'images/default.jpg',
+            'birthday' => '1990-01-01',
+            'password' => $this->demoPassword('Password1234'),
+            'is_admin' => true,
+            'is_read_only' => true,
+        ]);
+
         Category::factory()
             ->sequence(
                 ['name' => 'DC Universe'],

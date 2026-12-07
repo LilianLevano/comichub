@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\PreventReadOnlyWrites;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -23,7 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Reject requests for any host other than APP_URL (localhost stays allowed for the container health check).
         $middleware->trustHosts(at: ['^localhost$', '^127\.0\.0\.1$']);
 
-        $middleware->web(append: SecurityHeaders::class);
+        $middleware->web(append: [SecurityHeaders::class, PreventReadOnlyWrites::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

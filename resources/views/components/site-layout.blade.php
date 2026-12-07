@@ -19,6 +19,7 @@
 <body class="">
 
     <x-site-layout-navigation/>
+    <x-read-only-notice/>
 
     <main class="mt-10 mb-[30%]">
 
